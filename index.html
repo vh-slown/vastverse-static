@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VastVerse - Drones & Robotics Ecosystem</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .gsap-hide {
+            visibility: hidden;
+        }
+
+        #vastverse-module {
+            font-family: 'Inter', sans-serif;
+        }
+
+        #vv-smart-nav {
+            transition: background-color 0.4s ease, padding 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .vv-nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            color: #000 !important;
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hover-underline-anim {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hover-underline-anim::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: #3c50e0;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+
+        .hover-underline-anim:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="vastverse-module" class="bg-[#0a0a0c] text-white overflow-x-hidden relative w-full">
+
+        <div id="vv-smart-nav"
+            class="fixed top-0 left-0 w-full z-50 px-8 lg:px-16 py-6 bg-transparent text-white flex justify-between items-center">
+            <div class="flex items-center cursor-pointer group">
+                <img src="/src/images/logo.png" alt="VastVerse Logo Icon"
+                    class="w-9 h-9 object-contain transition-all duration-300 group-hover:scale-105">
+                <span
+                    class="font-bold text-2xl tracking-tight ml-2 group-hover:text-gray-200 transition-colors">VastVerse</span>
+            </div>
+            <nav class="hidden md:flex gap-10 font-medium text-sm tracking-wide">
+                <a href="/" class="hover:text-[#3c50e0] transition-colors">home</a>
+                <a href="#showcase" class="hover:text-[#3c50e0] transition-colors">products</a>
+                <a href="#team-section" class="hover:text-[#3c50e0] transition-colors">team</a>
+            </nav>
+            <a href="#shop"
+                class="hidden md:flex items-center gap-2 text-sm font-semibold tracking-wide hover:text-[#3c50e0] transition-colors group">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                Visit Shop
+                <span class="w-8 h-[1px] bg-white/20 group-hover:bg-[#3c50e0] transition-colors ml-2"></span>
+            </a>
+        </div>
+
+        <div class="relative w-full h-screen flex items-center">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c]/90 via-[#0a0a0c]/60 to-transparent z-10">
+                </div>
+                <video class="w-full h-full object-cover opacity-80" autoplay loop muted playsinline>
+                    <source
+                        src="https://cdn.sanity.io/files/fdrwu6gi/production/93a92e0e883f2a72f1c9b9cf4dc2ffd415517b36.mp4"
+                        type="video/mp4">
+                </video>
+            </div>
+
+            <div
+                class="relative z-20 w-full max-w-[90rem] mx-auto px-8 lg:px-16 flex flex-col lg:flex-row justify-between items-center mt-10">
+                <div class="w-full lg:w-3/5">
+                    <div class="overflow-hidden mb-1">
+                        <h1
+                            class="gsap-slide-up gsap-hide text-4xl md:text-[4.5rem] font-semibold leading-[1.1] tracking-tight">
+                            Tiên phong</h1>
+                    </div>
+                    <div class="overflow-hidden mb-1">
+                        <h1
+                            class="gsap-slide-up gsap-hide text-4xl md:text-[4.5rem] font-medium text-gray-300 leading-[1.1] tracking-tight">
+                            công nghệ Drone</h1>
+                    </div>
+                    <div class="overflow-hidden mb-1">
+                        <h1
+                            class="gsap-slide-up gsap-hide text-4xl md:text-[4.5rem] font-medium text-gray-300 leading-[1.1] tracking-tight">
+                            & Cánh tay Robot</h1>
+                    </div>
+                    <div class="overflow-hidden mb-8">
+                        <h1
+                            class="gsap-slide-up gsap-hide text-4xl md:text-[4.5rem] font-medium text-gray-300 leading-[1.1] tracking-tight">
+                            chinh phục không gian.</h1>
+                    </div>
+
+                    <div class="gsap-slide-up gsap-hide mt-8">
+                        <a href="#explore"
+                            class="inline-flex items-center gap-4 text-sm font-semibold tracking-widest uppercase hover:text-[#3c50e0] transition-colors group">
+                            <span class="w-10 h-[1px] bg-white group-hover:bg-[#3c50e0] transition-colors"></span>
+                            Khám phá sản phẩm
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hidden lg:block w-full max-w-sm mt-20">
+                    <div
+                        class="gsap-fade-in gsap-hide bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-3xl shadow-2xl">
+                        <div class="relative w-full h-48 bg-gray-900 rounded-2xl overflow-hidden mb-5">
+                            <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&q=80&w=600"
+                                alt="Drone"
+                                class="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="px-2 pb-2">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-4">Vận hành chính xác tuyệt đối trong mọi
+                                không gian.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#3c50e0]">X-Drone
+                                    Series</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-3 z-30 gsap-fade-in gsap-hide">
+                <span class="text-[10px] uppercase tracking-[0.25em] text-gray-500 font-bold">Scroll</span>
+                <div class="w-[1px] h-16 bg-gradient-to-b from-gray-500 to-transparent"></div>
+            </div>
+        </div>
+
+        <section id="explore" class="relative w-full pt-32 pb-16 bg-[#0a0a0c] z-20 border-t border-white/5">
+            <div class="max-w-[90rem] mx-auto px-8 lg:px-16 flex flex-col lg:flex-row gap-16 items-start">
+                <div class="w-full lg:w-5/12 gsap-group-slide-up gsap-hide pr-0 lg:pr-10">
+                    <span class="text-white uppercase tracking-widest text-xs font-bold mb-6 block">ecosystem</span>
+                    <h2 class="text-4xl md:text-5xl font-bold leading-[1.2] mb-8 tracking-tight">Nâng tầm tự động hóa từ
+                        ngày đầu tiên.</h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-10">
+                        Chúng tôi kiến tạo một hệ sinh thái kết nối chặt chẽ. Từ các Drone viễn thám vẽ bản đồ địa hình
+                        3D, cho đến các Robot Arm lắp ráp vi mạch với sai số bằng 0.
+                    </p>
+                    <button
+                        class="bg-white text-black px-8 py-4 rounded-full font-semibold text-sm hover:bg-[#3c50e0] hover:text-white transition-colors duration-300">
+                        Start Today
+                    </button>
+                </div>
+                <div class="w-full lg:w-7/12 flex flex-col md:flex-row gap-6 lg:gap-8 justify-center lg:justify-end">
+                    <div
+                        class="gsap-eco-card gsap-hide w-full md:w-[320px] h-[480px] rounded-[2rem] bg-[#121216] relative overflow-hidden group cursor-pointer border border-white/5 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&q=80&w=600"
+                            alt="Drone"
+                            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 flex flex-col justify-end h-full">
+                            <span class="text-white/60 text-xs tracking-widest uppercase mb-2">Aerial Systems</span>
+                            <h3 class="text-2xl font-bold text-white mb-3">Aero Drone Pro</h3>
+                            <p class="text-gray-400 text-sm mb-6 line-clamp-2">Tầm hoạt động 120km, chịu tải cực đại,
+                                trang bị cảm biến LiDAR.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="gsap-eco-card gsap-hide w-full md:w-[320px] h-[420px] rounded-[2rem] bg-[#121216] relative overflow-hidden group cursor-pointer border border-white/5 shadow-2xl md:mt-8">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600"
+                            alt="Robot Arm"
+                            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 flex flex-col justify-end h-full">
+                            <span class="text-white/60 text-xs tracking-widest uppercase mb-2">Robotics</span>
+                            <h3 class="text-2xl font-bold text-white mb-3">Titan Arm 6-Axis</h3>
+                            <p class="text-gray-400 text-sm mb-6 line-clamp-2">Hoạt động tự động hóa với 6 trục xoay
+                                siêu linh hoạt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="showcase" class="relative w-full py-16 bg-[#0a0a0c] z-20 border-t border-white/5">
+
+            <div class="max-w-[90rem] mx-auto px-8 lg:px-16 mb-16 gsap-showcase-header gsap-hide">
+                <span class="text-white uppercase tracking-widest text-xs font-bold mb-4 block">capabilities</span>
+                <h2 class="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight mb-4">
+                    product showcase<span class="text-[#3c50e0]">.</span>
+                </h2>
+                <p class="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
+                    Trải nghiệm công nghệ đột phá qua lăng kính của sự tự động hóa toàn diện.
+                </p>
+            </div>
+
+            <div class="max-w-[90rem] mx-auto px-8 lg:px-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://cdnv2.tgdd.vn/mwg-static/topzone/Products/Images/13279/332496/flycam-dji-mini-2-se-fly-more-combo-mt2sd-kem-dieu-khien-rc231-270325-051921-356-650x650.png"
+                        alt="Drone sentinel"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Drone
+                                Series</span>
+                            <h3 class="text-white font-bold text-xl">Aero Sentinel</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://png.pngtree.com/png-clipart/20250417/original/pngtree-futuristic-robotic-arm-with-mechanical-joints-png-image_20836144.png"
+                        alt="Robot arm v2"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Robotics</span>
+                            <h3 class="text-white font-bold text-xl">Cyber Arm V2</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&q=80&w=800"
+                        alt="Lidar optic accessory"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Accessories</span>
+                            <h3 class="text-white font-bold text-xl">LiDAR Optic</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&q=80&w=800"
+                        alt="core processor chip"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Systems</span>
+                            <h3 class="text-white font-bold text-xl">Core Processor</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&q=80&w=800"
+                        alt="Titan Grip"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Industrial</span>
+                            <h3 class="text-white font-bold text-xl">Titan Grip</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&q=80&w=800"
+                        alt="SkyLens 8K"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Optics</span>
+                            <h3 class="text-white font-bold text-xl">SkyLens 8K</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://liectroux.vn/wp-content/uploads/2024/11/viomi-eagle-g5-iot-4.jpg" alt="Servo Max"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Hardware</span>
+                            <h3 class="text-white font-bold text-xl">Servo Max</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="gsap-showcase-item gsap-hide group relative rounded-[2rem] bg-[#121216] overflow-hidden aspect-square cursor-pointer border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                    <img src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?auto=format&fit=crop&q=80&w=800"
+                        alt="Vast Console"
+                        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div>
+                            <span
+                                class="text-[#3c50e0] text-[10px] font-bold uppercase tracking-wider mb-1 block">Control</span>
+                            <h3 class="text-white font-bold text-xl">Vast Console</h3>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-[#3c50e0] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4 text-white transform -rotate-45" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="team-section"
+            class="relative w-full h-screen bg-[#0a0a0c] z-20 flex flex-col justify-center overflow-hidden border-t border-white/5">
+
+            <div class="gsap-team-enter gsap-hide max-w-[90rem] mx-auto px-8 lg:px-16 w-full mb-8 flex-shrink-0">
+                <span class="text-white uppercase tracking-widest text-xs font-bold mb-4 block">our people</span>
+                <div class="flex items-end justify-between">
+                    <h2 class="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight">
+                        the team<span class="text-[#3c50e0]">.</span>
+                    </h2>
+                    <div class="hidden md:flex gap-2">
+                        <span class="w-10 h-[1px] bg-white/20 mb-2"></span>
+                        <span class="text-white/40 text-xs tracking-widest uppercase">Scroll to explore</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gsap-team-enter gsap-hide w-full pl-8 lg:pl-16">
+                <div class="gsap-team-track flex gap-6 lg:gap-8 w-max pr-16 pb-4">
+
+                    <div
+                        class="group relative w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-3xl overflow-hidden bg-[#121216] cursor-pointer flex-shrink-0 border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"
+                            alt="Vi Ngoc Hiep"
+                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div
+                                class="w-8 h-1 bg-[#3c50e0] mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 uppercase tracking-wider">Vi Ngọc Hiệp</h3>
+                            <p class="text-[#3c50e0] text-[10px] font-bold tracking-widest uppercase">Founder & CEO</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group relative w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-3xl overflow-hidden bg-[#121216] cursor-pointer flex-shrink-0 border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+                            alt="Elena"
+                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div
+                                class="w-8 h-1 bg-[#3c50e0] mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 uppercase tracking-wider">Elena Rostova</h3>
+                            <p class="text-[#3c50e0] text-[10px] font-bold tracking-widest uppercase">Chief AI Officer
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group relative w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-3xl overflow-hidden bg-[#121216] cursor-pointer flex-shrink-0 border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800"
+                            alt="Marcus"
+                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div
+                                class="w-8 h-1 bg-[#3c50e0] mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 uppercase tracking-wider">Marcus Chen</h3>
+                            <p class="text-[#3c50e0] text-[10px] font-bold tracking-widest uppercase">Lead Robotics Eng
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group relative w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-3xl overflow-hidden bg-[#121216] cursor-pointer flex-shrink-0 border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=800"
+                            alt="Sarah"
+                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div
+                                class="w-8 h-1 bg-[#3c50e0] mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 uppercase tracking-wider">Sarah Jenkins</h3>
+                            <p class="text-[#3c50e0] text-[10px] font-bold tracking-widest uppercase">Aerospace Director
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group relative w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-3xl overflow-hidden bg-[#121216] cursor-pointer flex-shrink-0 border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800"
+                            alt="David"
+                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div
+                                class="w-8 h-1 bg-[#3c50e0] mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 uppercase tracking-wider">David Kim</h3>
+                            <p class="text-[#3c50e0] text-[10px] font-bold tracking-widest uppercase">Hardware Architect
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group relative w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-3xl overflow-hidden bg-[#121216] cursor-pointer flex-shrink-0 border border-white/5 hover:border-[#3c50e0]/50 transition-colors duration-500">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800"
+                            alt="Anya"
+                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div
+                                class="w-8 h-1 bg-[#3c50e0] mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 uppercase tracking-wider">Anya Petrov</h3>
+                            <p class="text-[#3c50e0] text-[10px] font-bold tracking-widest uppercase">Flight Control
+                                Lead</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer class="relative w-full bg-[#050507] pt-24 pb-8 border-t border-white/10 z-20 overflow-hidden">
+            <div
+                class="absolute top-0 left-0 w-96 h-96 bg-[#3c50e0] rounded-full mix-blend-screen filter blur-[150px] opacity-10 pointer-events-none">
+            </div>
+
+            <div class="max-w-[90rem] mx-auto px-8 lg:px-16 gsap-footer-fade gsap-hide">
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-20">
+
+                    <div class="md:col-span-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center mb-8">
+                                <img src="/src/images/logo.png" alt="VastVerse Logo Icon"
+                                    class="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105">
+                                <span class="font-black text-2xl tracking-tight ml-2">VastVerse.</span>
+                            </div>
+                            <h4 class="text-white font-bold text-sm tracking-widest uppercase mb-4">Contact Us</h4>
+                            <p class="text-gray-400 text-sm mb-2 flex items-center gap-3">
+                                <svg class="w-4 h-4 text-[#3c50e0]" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                                +84 999 888 777
+                            </p>
+                            <p class="text-gray-400 text-sm flex items-center gap-3">
+                                <svg class="w-4 h-4 text-[#3c50e0]" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                info@vastverse.vn
+                            </p>
+                        </div>
+
+                        <div class="flex gap-4 mt-8">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#3c50e0] hover:border-[#3c50e0] transition-colors"><svg
+                                    class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                                </svg></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#3c50e0] hover:border-[#3c50e0] transition-colors"><svg
+                                    class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                </svg></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#3c50e0] hover:border-[#3c50e0] transition-colors"><svg
+                                    class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg></a>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <h4 class="text-white font-bold text-sm tracking-widest uppercase mb-6">Company</h4>
+                        <ul class="flex flex-col gap-4 text-gray-400 font-medium">
+                            <li><a href="#"
+                                    class="hover-underline-anim hover:text-white transition-colors pb-1">Portfolio</a>
+                            </li>
+                            <li><a href="#"
+                                    class="hover-underline-anim hover:text-white transition-colors pb-1">Insights</a>
+                            </li>
+                            <li><a href="#"
+                                    class="hover-underline-anim hover:text-white transition-colors pb-1">Careers</a>
+                            </li>
+                            <li><a href="#"
+                                    class="hover-underline-anim hover:text-white transition-colors pb-1">Culture</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <h4 class="text-white font-bold text-sm tracking-widest uppercase mb-6">San Francisco</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            100 Innovation Blvd,<br>Silicon Valley,<br>CA 94043, USA
+                        </p>
+                        <div
+                            class="relative w-full h-24 border border-white/10 rounded-xl overflow-hidden group cursor-pointer bg-[#121216]">
+                            <div
+                                class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20 group-hover:opacity-40 transition-opacity">
+                            </div>
+                            <div
+                                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#3c50e0] rounded-full shadow-[0_0_15px_#3c50e0]">
+                                <div class="w-full h-full rounded-full animate-ping bg-[#3c50e0]"></div>
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/60 transition-opacity duration-300">
+                                <span
+                                    class="text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">Get
+                                    Directions <svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <h4 class="text-white font-bold text-sm tracking-widest uppercase mb-6">Ho Chi Minh City</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            28, Road 270A,<br>Phuoc Long A Ward,<br>Thu Duc City, HCM
+                        </p>
+                        <div
+                            class="relative w-full h-24 border border-white/10 rounded-xl overflow-hidden group cursor-pointer bg-[#121216]">
+                            <div
+                                class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20 group-hover:opacity-40 transition-opacity">
+                            </div>
+                            <div
+                                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#3c50e0] rounded-full shadow-[0_0_15px_#3c50e0]">
+                                <div class="w-full h-full rounded-full animate-ping bg-[#3c50e0]"></div>
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/60 transition-opacity duration-300">
+                                <span
+                                    class="text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">Get
+                                    Directions <svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    class="w-full border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                    <p>© 2026 VASTVERSE. ALL RIGHTS RESERVED.</p>
+                    <p>CRAFTED WITH PASSION BY <span class="text-white">VASTVERSE TEAM</span></p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('vv-smart-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('vv-nav-scrolled');
+            } else {
+                nav.classList.remove('vv-nav-scrolled');
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.set(".gsap-hide", { visibility: "visible" });
+
+            // 1. HERO
+            const tlHero = gsap.timeline();
+            tlHero.from("#vv-smart-nav", { y: "-100%", opacity: 0, duration: 1, ease: "power3.out" })
+                .from(".gsap-slide-up", { y: 80, opacity: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }, "-=0.5")
+                .from(".gsap-fade-in", { y: 40, opacity: 0, duration: 1.2, ease: "power3.out" }, "-=1");
+
+            // 2. ECOSYSTEM
+            gsap.from(".gsap-group-slide-up", {
+                scrollTrigger: { trigger: "#explore", start: "top 55%" },
+                y: 100, opacity: 0, duration: 1.2, ease: "power3.out"
+            });
+
+            gsap.from(".gsap-eco-card", {
+                scrollTrigger: { trigger: "#explore", start: "top 50%" },
+                y: 80, opacity: 0, duration: 1.2, stagger: 0.2, ease: "power3.out", delay: 0.2
+            });
+
+            // 3. PRODUCT SHOWCASE 
+            gsap.from(".gsap-showcase-header", {
+                scrollTrigger: { trigger: "#showcase", start: "top 55%" },
+                y: 60, opacity: 0, duration: 1, ease: "power3.out"
+            });
+
+            gsap.from(".gsap-showcase-item", {
+                scrollTrigger: { trigger: "#showcase", start: "top 50%" },
+                y: 150, opacity: 0, duration: 1.2, stagger: 0.15, ease: "power3.out"
+            });
+
+            // 4. OUR TEAM
+
+            gsap.from(".gsap-team-enter", {
+                scrollTrigger: { trigger: "#team-section", start: "top 60%" },
+                x: 150, opacity: 0, duration: 1.2, stagger: 0.2, ease: "power4.out"
+            });
+
+            let teamTrack = document.querySelector(".gsap-team-track");
+
+            let getScrollAmount = () => {
+                let distance = window.innerWidth - teamTrack.scrollWidth - 100;
+
+                return Math.min(0, distance);
+            };
+
+            const tween = gsap.to(teamTrack, {
+                x: getScrollAmount,
+                ease: "none"
+            });
+
+            ScrollTrigger.create({
+                trigger: "#team-section",
+                start: "top top",
+                end: () => `+=${teamTrack.scrollWidth}`,
+                pin: true,
+                animation: tween,
+                scrub: 1,
+                invalidateOnRefresh: true
+            });
+
+            // 5. FOOTER
+            gsap.from(".gsap-footer-fade", {
+                scrollTrigger: { trigger: "footer", start: "top 90%" },
+                y: 50, opacity: 0, duration: 1, ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+
+</html>
